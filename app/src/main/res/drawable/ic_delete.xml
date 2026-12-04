@@ -1,5 +1,14 @@
-<vector android:height="20dp" android:viewportHeight="1024"
-    android:viewportWidth="1024" android:width="20dp" xmlns:android="http://schemas.android.com/apk/res/android">
-    <path android:fillColor="#FFFFFF" android:pathData="M967.11,227.56L739.56,227.56L739.56,56.89L284.44,56.89v170.67L56.89,227.56v56.89h113.78v682.67h682.67L853.33,284.44h113.78v-56.89zM341.33,113.78h341.33v113.78L341.33,227.56L341.33,113.78zM796.44,910.22L227.56,910.22L227.56,284.44h568.89v625.78z"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M398.22,341.33h56.89v512h-56.89zM568.89,341.33h56.89v512h-56.89z"/>
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 大而饱满的垃圾桶：图形占满 24dp，圆角收口，和返回图标等大 -->
+    <path
+        android:pathData="M5.6,8.1 L18.4,8.1 M9.2,8.1 L9.2,6.2 a1.7,1.7 0,0 1,1.7 -1.7 L13.1,4.5 a1.7,1.7 0,0 1,1.7 1.7 L14.8,8.1 M7.3,8.7 L7.9,18.5 a2.3,2.3 0,0 0,2.3 2.2 L13.8,20.7 a2.3,2.3 0,0 0,2.3 -2.2 L16.7,8.7 M10.7,11.7 L10.7,17.4 M13.3,11.7 L13.3,17.4"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
 </vector>

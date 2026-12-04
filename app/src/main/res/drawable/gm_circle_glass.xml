@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 摇杆 / 圆形按钮的玻璃底 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/gm_glass" />
+    <stroke
+        android:width="0.5dp"
+        android:color="@color/gm_line" />
+</shape>

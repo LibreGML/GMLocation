@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色模式覆盖：只覆盖与浅色不同的项 -->
+    <style name="Theme.GMLocation" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/gm_primary</item>
+        <item name="colorOnPrimary">@color/gm_on_primary</item>
+        <item name="colorPrimaryContainer">@color/gm_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/gm_on_primary_container</item>
+        <item name="colorSecondary">@color/gm_secondary</item>
+        <item name="colorOnSecondary">@color/gm_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/gm_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/gm_on_secondary_container</item>
+        <item name="colorTertiary">@color/gm_tertiary</item>
+        <item name="colorOnTertiary">@color/gm_on_tertiary</item>
+
+        <item name="android:colorBackground">@color/gm_surface</item>
+        <item name="colorSurface">@color/gm_surface</item>
+        <item name="colorOnSurface">@color/gm_on_surface</item>
+        <item name="colorSurfaceVariant">@color/gm_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/gm_on_surface_variant</item>
+        <item name="colorOutline">@color/gm_outline</item>
+        <item name="colorOutlineVariant">@color/gm_outline_variant</item>
+        <item name="colorError">@color/gm_error</item>
+        <item name="colorOnError">@color/gm_on_error</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@drawable/gm_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+
+        <item name="materialButtonStyle">@style/Widget.GMLocation.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.GMLocation.Button.Outlined</item>
+        <item name="materialCardViewStyle">@style/Widget.GMLocation.Card</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.GMLocation.AlertDialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.GMLocation.BottomSheet</item>
+        <item name="textInputStyle">@style/Widget.GMLocation.TextInputLayout</item>
+        <item name="snackbarStyle">@style/Widget.GMLocation.Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/Widget.GMLocation.Snackbar.TextView</item>
+    </style>
+</resources>

@@ -5,7 +5,7 @@
     android:layout_width="300dp"
     android:layout_height="500dp"
     android:minWidth="300dp"
-    android:background="@drawable/border_window"
+    android:background="@drawable/gm_glass_capsule"
     android:orientation="vertical">
 
     <TextView
@@ -36,7 +36,7 @@
         android:background="?android:attr/selectableItemBackgroundBorderless"
         android:contentDescription="@null"
         android:src="@drawable/ic_close"
-        android:theme="@style/RippleWhite" />
+        android:theme="@style/Widget.GMLocation.Borderless" />
 
     <LinearLayout
         android:layout_width="wrap_content"

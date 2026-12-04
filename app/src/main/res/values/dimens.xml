@@ -1,16 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Default screen margins, per the Android Design guidelines. -->
-    <dimen name="activity_horizontal_margin">16dp</dimen>
-    <dimen name="activity_vertical_margin">24dp</dimen>
-    <dimen name="nav_header_vertical_spacing">10dp</dimen>
-    <dimen name="nav_header_height">200dp</dimen>
-    <!-- 摇杆按钮 -->
+    <!-- ============ 圆角 ============ -->
+    <dimen name="gm_radius_xs">8dp</dimen>
+    <dimen name="gm_radius_sm">12dp</dimen>
+    <dimen name="gm_radius_md">16dp</dimen>
+    <dimen name="gm_radius_lg">24dp</dimen>
+    <dimen name="gm_radius_xl">28dp</dimen>
+    <dimen name="gm_radius_pill">999dp</dimen>
+
+    <!-- ============ 间距 ============ -->
+    <dimen name="gm_space_1">4dp</dimen>
+    <dimen name="gm_space_2">8dp</dimen>
+    <dimen name="gm_space_3">12dp</dimen>
+    <dimen name="gm_space_4">16dp</dimen>
+    <dimen name="gm_space_5">20dp</dimen>
+    <dimen name="gm_space_6">24dp</dimen>
+    <dimen name="gm_space_8">32dp</dimen>
+
+    <!-- ============ 触控目标 ============ -->
+    <dimen name="gm_touch_target">48dp</dimen>
+    <dimen name="gm_icon_button">40dp</dimen>
+    <dimen name="gm_icon_24">24dp</dimen>
+
+    <!-- ============ 一体化主页 ============ -->
+    <dimen name="gm_top_bar_height">64dp</dimen>
+    <dimen name="gm_dock_min_height">88dp</dimen>
+    <dimen name="gm_controls_size">40dp</dimen>
+    <dimen name="gm_stroke">0.5dp</dimen>
+    <dimen name="gm_hint_gap">5dp</dimen>
+    <dimen name="gm_search_panel_end">68dp</dimen>
+
+    <!-- ============ 摇杆 ============ -->
+    <dimen name="joystick_panel_width">156dp</dimen>
+    <dimen name="joystick_panel_height">180dp</dimen>
+    <dimen name="joystick_panel_padding">12dp</dimen>
+    <dimen name="joystick_rockerview_width">116dp</dimen>
+    <dimen name="joystick_rockerview_height">116dp</dimen>
     <dimen name="joystick_btn_width">32dp</dimen>
     <dimen name="joystick_btn_height">32dp</dimen>
-    <!-- 摇杆的控制按钮 -->
-    <dimen name="joystick_ctrl_btn_width">30dp</dimen>
-    <dimen name="joystick_ctrl_btn_height">30dp</dimen>
-    <!-- RockView -->
-    <dimen name="joystick_rockerview_width">96dp</dimen>
-    <dimen name="joystick_rockerview_height">96dp</dimen>
+    <dimen name="joystick_ctrl_btn_width">32dp</dimen>
+    <dimen name="joystick_ctrl_btn_height">32dp</dimen>
+
+    <!-- 兼容旧引用 -->
+    <dimen name="activity_horizontal_margin">16dp</dimen>
+    <dimen name="activity_vertical_margin">24dp</dimen>
 </resources>

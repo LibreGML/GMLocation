@@ -1,24 +1,267 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- GMLocation 一体化主页：地图铺满 + 顶部玻璃搜索胶囊 + 悬浮提示条 + 右侧圆形控件列 + 右下角 FAB -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/drawer_layout"
+    android:id="@+id/main_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    tools:openDrawer="start">
+    android:background="@drawable/gm_bg"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:fitsSystemWindows="false"
+    tools:context=".MainActivity">
 
-    <include
-        layout="@layout/main_content"
+    <!-- 1. 地图：铺满整个屏幕 -->
+    <com.baidu.mapapi.map.MapView
+        android:id="@+id/bdMapView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
-    <com.google.android.material.navigation.NavigationView
-        android:id="@+id/nav_view"
-        android:layout_width="wrap_content"
         android:layout_height="match_parent"
-        android:layout_gravity="start"
-        app:headerLayout="@layout/nav_header"
-        app:menu="@menu/menu_nav" />
+        android:clickable="true"
+        android:focusable="true" />
 
-</androidx.drawerlayout.widget.DrawerLayout>
+    <!-- 2. 顶部：玻璃搜索胶囊（冲左）+ 历史 + 设置（圆形） -->
+    <LinearLayout
+        android:id="@+id/top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/gm_space_3"
+        android:paddingTop="@dimen/gm_space_1"
+        android:paddingEnd="@dimen/gm_space_3"
+        android:paddingBottom="0dp">
+
+        <!-- 自绘搜索胶囊：文字垂直居中，不依赖 TextInputLayout 的浮动标签 -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/search_box"
+            style="@style/Widget.GMLocation.Card.Glass"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            app:cardCornerRadius="@dimen/gm_radius_pill"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/gm_space_3"
+                android:paddingEnd="@dimen/gm_space_1">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/gm_ink_3" />
+
+                <EditText
+                    android:id="@+id/search_edit"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/gm_space_2"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:gravity="center_vertical"
+                    android:hint="@string/gm_search_hint"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:paddingStart="0dp"
+                    android:paddingTop="0dp"
+                    android:paddingEnd="0dp"
+                    android:paddingBottom="0dp"
+                    android:singleLine="true"
+                    android:textColor="@color/gm_ink"
+                    android:textColorHint="@color/gm_ink_3"
+                    android:textSize="15sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/search_clear"
+                    style="@style/Widget.GMLocation.Button.Icon"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:contentDescription="@string/gm_search_clear"
+                    android:visibility="gone"
+                    app:icon="@drawable/ic_close"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/gm_ink_3" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_history"
+            style="@style/Widget.GMLocation.Button.Icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="@dimen/gm_space_1"
+            android:contentDescription="@string/app_history"
+            app:icon="@drawable/ic_history"
+            app:iconTint="@color/gm_primary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_settings"
+            style="@style/Widget.GMLocation.Button.Icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="@dimen/gm_space_1"
+            android:contentDescription="@string/app_settings"
+            app:icon="@drawable/ic_menu_settings"
+            app:iconTint="@color/gm_primary" />
+    </LinearLayout>
+
+    <!-- 4. 右侧圆形控件列 -->
+    <LinearLayout
+        android:id="@+id/map_controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|top"
+        android:layout_marginTop="150dp"
+        android:layout_marginEnd="@dimen/gm_space_3"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_recenter"
+            style="@style/Widget.GMLocation.Button.Icon"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginBottom="@dimen/gm_space_1"
+            android:contentDescription="@string/cur_position"
+            app:backgroundTint="@color/gm_glass"
+            app:icon="@drawable/ic_home_position"
+            app:iconTint="@color/gm_primary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_zoom_in"
+            style="@style/Widget.GMLocation.Button.Icon"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginBottom="@dimen/gm_space_1"
+            android:contentDescription="@string/zoom_in"
+            app:backgroundTint="@color/gm_glass"
+            app:icon="@drawable/ic_zoom_in"
+            app:iconTint="@color/gm_ink_2" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_zoom_out"
+            style="@style/Widget.GMLocation.Button.Icon"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginBottom="@dimen/gm_space_1"
+            android:contentDescription="@string/zoom_out"
+            app:backgroundTint="@color/gm_glass"
+            app:icon="@drawable/ic_zoom_out"
+            app:iconTint="@color/gm_ink_2" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_input_pos"
+            style="@style/Widget.GMLocation.Button.Icon"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginBottom="@dimen/gm_space_1"
+            android:contentDescription="@string/input_button"
+            app:backgroundTint="@color/gm_glass"
+            app:icon="@drawable/ic_input"
+            app:iconTint="@color/gm_ink_2" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/map_type_normal"
+            style="@style/Widget.GMLocation.Button.Icon"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginBottom="@dimen/gm_space_1"
+            android:contentDescription="@string/map_pic_normal"
+            app:backgroundTint="@color/gm_glass"
+            app:icon="@drawable/ic_map"
+            app:iconTint="@color/gm_primary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/map_type_satellite"
+            style="@style/Widget.GMLocation.Button.Icon"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:contentDescription="@string/map_pic_sate"
+            app:backgroundTint="@color/gm_glass"
+            app:icon="@drawable/ic_position"
+            app:iconTint="@color/gm_ink_3" />
+    </LinearLayout>
+
+    <!-- 5. 搜索结果浮层：深玻璃、半透明，右侧让开控件列，不遮任何控件 -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/search_panel"
+        style="@style/Widget.GMLocation.Card.GlassDark"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_marginStart="@dimen/gm_space_3"
+        android:layout_marginTop="68dp"
+        android:layout_marginEnd="@dimen/gm_search_panel_end"
+        android:visibility="gone">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/search_results"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:maxHeight="380dp"
+            android:padding="@dimen/gm_space_1" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 6. 右下角：FAB + 轻提示条（提示条固定在 FAB 正上方 5dp，深玻璃 + 白字） -->
+    <FrameLayout
+        android:id="@+id/fab_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="@dimen/gm_space_4"
+        android:layout_marginBottom="@dimen/gm_space_6">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/chip_hint"
+            style="@style/Widget.GMLocation.Card.GlassDark"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_marginBottom="61dp"
+            android:clickable="false"
+            android:focusable="false"
+            android:visibility="gone"
+            app:cardCornerRadius="@dimen/gm_radius_pill"
+            app:cardElevation="0dp">
+
+            <TextView
+                android:id="@+id/text_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingStart="@dimen/gm_space_4"
+                android:paddingTop="@dimen/gm_space_2"
+                android:paddingEnd="@dimen/gm_space_4"
+                android:paddingBottom="@dimen/gm_space_2"
+                android:textAppearance="@style/TextAppearance.GMLocation.OnGlass" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:contentDescription="@string/gm_start_mock"
+            app:backgroundTint="@color/gm_primary"
+            app:elevation="0dp"
+            app:fabSize="normal"
+            app:maxImageSize="28dp"
+            app:pressedTranslationZ="0dp"
+            app:rippleColor="#33FFFFFF"
+            app:srcCompat="@drawable/ic_position"
+            app:tint="@color/gm_on_primary" />
+    </FrameLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

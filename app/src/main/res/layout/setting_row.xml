@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/gm_space_4"
+        android:paddingEnd="@dimen/gm_space_4">
+
+        <!-- 圆形彩色图标底（截图样式） -->
+        <FrameLayout
+            android:id="@+id/row_icon_frame"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/gm_circle_icon_bg">
+
+            <ImageView
+                android:id="@+id/row_icon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:visibility="gone"
+                app:tint="@color/gm_ink" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/gm_space_3"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/gm_space_2"
+            android:paddingBottom="@dimen/gm_space_2">
+
+            <TextView
+                android:id="@+id/row_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.GMLocation.TitleMedium" />
+
+            <TextView
+                android:id="@+id/row_summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:textAppearance="@style/TextAppearance.GMLocation.BodySmall" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/row_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/gm_space_2"
+            android:maxLines="1"
+            android:visibility="gone"
+            android:textAppearance="@style/TextAppearance.GMLocation.BodyMedium" />
+
+        <ImageView
+            android:id="@+id/row_chevron"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="@dimen/gm_space_2"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_right"
+            app:tint="@color/gm_ink_4" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/row_divider"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/gm_stroke"
+        android:layout_marginStart="72dp"
+        android:background="@color/gm_line" />
+</merge>

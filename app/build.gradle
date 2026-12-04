@@ -4,21 +4,25 @@ plugins {
     id "com.google.android.libraries.mapsplatform.secrets-gradle-plugin"
 }
 
+// 版本号在脚本层统一定义：新的 Variant API 不再暴露 versionName
+def appName = 'Go'
+def appVersionCode = 2000
+def appVersionName = '2.0.0'
+
 android {
-    ndkVersion = '26.2.11394342'
-    compileSdk = 32
-    buildToolsVersion = '36.0.0'
-    namespace = 'com.zcshou.gogogo'
+    compileSdk = 37
+    buildToolsVersion = '37.0.0'
+    namespace = 'mo.lin.location'
 
     signingConfigs {
         debug {
-            storeFile file('..\\keystore\\GoGoGo.jks')
+            storeFile file('../keystore/GoGoGo.jks')
             storePassword 'GoGoGo'
             keyAlias 'GoGoKey'
             keyPassword 'GoGoGo'
         }
         release {
-            storeFile file('..\\keystore\\GoGoGo.jks')
+            storeFile file('../keystore/GoGoGo.jks')
             storePassword 'GoGoGo'
             keyAlias 'GoGoKey'
             keyPassword 'GoGoGo'
@@ -26,12 +30,11 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.zcshou.gogogo"
-        minSdkVersion 27
-        //noinspection ExpiredTargetSdkVersion
-        targetSdkVersion 32
-        versionCode 1123
-        versionName '1.12.3' // https://semver.org/lang/zh-CN/
+        applicationId "mo.lin.location"
+        minSdk = 27
+        targetSdk = 37
+        versionCode appVersionCode
+        versionName appVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += ['zh', 'zh-rCN', 'en', 'en-rUS']
         ndk {
@@ -54,7 +57,7 @@ android {
             // Includes the default ProGuard rules files that are packaged with
             // the Android Gradle plugin. To learn more, go to the section about
             // R8 configuration files.
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
             signingConfig = signingConfigs.release
             multiDexEnabled = true
@@ -74,7 +77,7 @@ android {
         targetCompatibility JavaVersion.VERSION_11
     }
 
-    packagingOptions {
+    packaging {
         jniLibs {
             excludes += ['lib/armeabi/**']
         }
@@ -93,20 +96,20 @@ android {
         includeInApk = false
         includeInBundle = false
     }
+}
 
-    // 指定输出的可执行程序的名字
-    applicationVariants.configureEach { variant ->
-        variant.outputs.configureEach { output ->
-            def outputFile = output.outputFile
-            if (outputFile != null && outputFile.name.endsWith('.apk')) {
-                def fileName
-                if (variant.buildType.name == 'release') {
-                    fileName = "Go_${defaultConfig.versionName}_arm64-v8a_release.apk"
-                } else {
-                    fileName = "Go_${defaultConfig.versionName}_arm64-v8a_debug.apk"
-                }
-                outputFileName=fileName
+// 指定输出的可执行程序的名字（AGP 9 移除了旧的 applicationVariants API）
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def buildTypeName = variant.buildType
+        variant.outputs.each { output ->
+            def fileName
+            if (buildTypeName == 'release') {
+                fileName = "${appName}_${appVersionName}_arm64-v8a_release.apk"
+            } else {
+                fileName = "${appName}_${appVersionName}_arm64-v8a_debug.apk"
             }
+            output.outputFileName.set(fileName)
         }
     }
 }
@@ -114,12 +117,12 @@ android {
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     // AppCompat 1.5.1 开始显式依赖于 Lifecycle 2.5.1 和 SavedState 1.2.0
-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1'
-    implementation 'androidx.appcompat:appcompat:1.5.1'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
     implementation 'androidx.preference:preference:1.2.1'
-    implementation 'com.google.android.material:material:1.7.0'
-    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'com.squareup.okhttp3:okhttp:5.5.1'
     implementation 'com.elvishew:xlog:1.11.1'
     implementation 'io.noties.markwon:core:4.6.2'
     implementation files('libs/BaiduLBS_Android.jar')

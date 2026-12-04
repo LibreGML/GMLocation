@@ -1,9 +1,153 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GMLocation 设置页：整页一起滚动，标题与卡片同层 -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/settings_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@drawable/gm_bg">
 
-    <FrameLayout
-        android:id="@+id/settings"
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/settings_scroll"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-</LinearLayout>
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/gm_space_4"
+            android:paddingEnd="@dimen/gm_space_4"
+            android:paddingBottom="@dimen/gm_space_8">
+
+            <!-- 返回按钮 -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_back"
+                style="@style/Widget.GMLocation.Button.Back"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginTop="@dimen/gm_space_1"
+                android:contentDescription="@string/gm_back"
+                app:icon="@drawable/ic_left"
+                app:iconTint="@color/gm_ink_2" />
+
+            <!-- 大标题 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gm_space_4"
+                android:text="@string/app_settings"
+                android:textAppearance="@style/TextAppearance.GMLocation.Headline" />
+
+            <!-- 移动 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/gm_space_1"
+                android:paddingTop="@dimen/gm_space_6"
+                android:paddingBottom="@dimen/gm_space_2"
+                android:text="@string/gm_setting_movement"
+                android:textAppearance="@style/TextAppearance.GMLocation.LabelMedium" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.GMLocation.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="@dimen/gm_radius_lg">
+
+                <LinearLayout
+                    android:id="@+id/group_move"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 位置偏移 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/gm_space_1"
+                android:paddingTop="@dimen/gm_space_6"
+                android:paddingBottom="@dimen/gm_space_2"
+                android:text="@string/gm_setting_offset"
+                android:textAppearance="@style/TextAppearance.GMLocation.LabelMedium" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.GMLocation.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="@dimen/gm_radius_lg">
+
+                <LinearLayout
+                    android:id="@+id/group_offset"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 记录 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/gm_space_1"
+                android:paddingTop="@dimen/gm_space_6"
+                android:paddingBottom="@dimen/gm_space_2"
+                android:text="@string/gm_setting_record"
+                android:textAppearance="@style/TextAppearance.GMLocation.LabelMedium" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.GMLocation.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="@dimen/gm_radius_lg">
+
+                <LinearLayout
+                    android:id="@+id/group_record"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 关于 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/gm_space_1"
+                android:paddingTop="@dimen/gm_space_6"
+                android:paddingBottom="@dimen/gm_space_2"
+                android:text="@string/gm_setting_about"
+                android:textAppearance="@style/TextAppearance.GMLocation.LabelMedium" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.GMLocation.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="@dimen/gm_radius_lg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <mo.lin.location.ui.SettingRowView
+                        android:id="@+id/row_version"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="@dimen/gm_space_4"
+                        android:paddingTop="@dimen/gm_space_1"
+                        android:paddingEnd="@dimen/gm_space_4"
+                        android:paddingBottom="@dimen/gm_space_4"
+                        android:text="@string/gm_disclaimer"
+                        android:textAppearance="@style/TextAppearance.GMLocation.BodySmall"
+                        android:textColor="@color/gm_ink_3" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

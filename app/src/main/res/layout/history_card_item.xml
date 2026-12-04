@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.GMLocation.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/gm_space_4"
+    android:layout_marginTop="@dimen/gm_space_2"
+    android:layout_marginEnd="@dimen/gm_space_4"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardCornerRadius="@dimen/gm_radius_lg"
+    app:strokeColor="@color/gm_outline_variant">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/gm_space_4"
+        android:paddingTop="@dimen/gm_space_3"
+        android:paddingEnd="@dimen/gm_space_3"
+        android:paddingBottom="@dimen/gm_space_3">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/LocationText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.GMLocation.TitleMedium" />
+
+            <TextView
+                android:id="@+id/TimeText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.GMLocation.BodySmall" />
+
+            <TextView
+                android:id="@+id/WGSLatLngText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:fontFamily="monospace"
+                android:textAppearance="@style/TextAppearance.GMLocation.BodySmall" />
+
+            <TextView
+                android:id="@+id/LocationID"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/BDLatLngText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="@dimen/gm_icon_24"
+            android:layout_height="@dimen/gm_icon_24"
+            android:layout_marginStart="@dimen/gm_space_2"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_right"
+            app:tint="@color/gm_ink_4" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

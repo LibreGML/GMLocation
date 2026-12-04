@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/gm_space_5"
+    android:paddingTop="@dimen/gm_space_5"
+    android:paddingEnd="@dimen/gm_space_5"
+    android:paddingBottom="@dimen/gm_space_5">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/gm_input_position_title"
+        android:textAppearance="@style/TextAppearance.GMLocation.TitleLarge" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.GMLocation.TextInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gm_space_4"
+        android:hint="@string/label_longitude">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/sheet_longitude"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:digits="-0123456789."
+            android:inputType="numberDecimal"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.GMLocation.TextInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gm_space_3"
+        android:hint="@string/label_latitude">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/sheet_latitude"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:digits="-0123456789."
+            android:inputType="numberDecimal"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/sheet_type_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gm_space_4"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sheet_type_bd"
+            style="@style/Widget.GMLocation.Button.Outlined"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/input_position_baidu" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sheet_type_gps"
+            style="@style/Widget.GMLocation.Button.Outlined"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/input_position_gps" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gm_space_5"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sheet_cancel"
+            style="@style/Widget.GMLocation.Button.Outlined"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/input_position_cancel" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sheet_ok"
+            style="@style/Widget.GMLocation.Button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/gm_space_3"
+            android:layout_weight="1"
+            android:text="@string/input_position_ok" />
+    </LinearLayout>
+</LinearLayout>

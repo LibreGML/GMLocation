@@ -19,7 +19,7 @@
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@null"
             android:src="@drawable/ic_left_up"
-            android:theme="@style/RippleWhite" />
+            android:theme="@style/Widget.GMLocation.Borderless" />
 
         <ImageButton
             android:id="@+id/btn_north"
@@ -28,7 +28,7 @@
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@null"
             android:src="@drawable/ic_up"
-            android:theme="@style/RippleWhite"
+            android:theme="@style/Widget.GMLocation.Borderless"
             tools:ignore="TouchTargetSizeCheck" />
 
         <ImageButton
@@ -38,7 +38,7 @@
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@null"
             android:src="@drawable/ic_right_up"
-            android:theme="@style/RippleWhite" />
+            android:theme="@style/Widget.GMLocation.Borderless" />
 
     </LinearLayout>
 
@@ -54,7 +54,7 @@
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@null"
             android:src="@drawable/ic_left"
-            android:theme="@style/RippleWhite" />
+            android:theme="@style/Widget.GMLocation.Borderless" />
 
         <ImageButton
             android:id="@+id/btn_center"
@@ -63,7 +63,7 @@
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@null"
             android:src="@drawable/ic_lock_close"
-            android:theme="@style/RippleWhite" />
+            android:theme="@style/Widget.GMLocation.Borderless" />
 
         <ImageButton
             android:id="@+id/btn_east"
@@ -72,7 +72,7 @@
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@null"
             android:src="@drawable/ic_right"
-            android:theme="@style/RippleWhite" />
+            android:theme="@style/Widget.GMLocation.Borderless" />
 
     </LinearLayout>
 
@@ -89,7 +89,7 @@
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@null"
             android:src="@drawable/ic_left_down"
-            android:theme="@style/RippleWhite" />
+            android:theme="@style/Widget.GMLocation.Borderless" />
 
         <ImageButton
             android:id="@+id/btn_south"
@@ -98,7 +98,7 @@
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@null"
             android:src="@drawable/ic_down"
-            android:theme="@style/RippleWhite" />
+            android:theme="@style/Widget.GMLocation.Borderless" />
 
         <ImageButton
             android:id="@+id/btn_south_east"
@@ -107,7 +107,7 @@
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@null"
             android:src="@drawable/ic_right_down"
-            android:theme="@style/RippleWhite" />
+            android:theme="@style/Widget.GMLocation.Borderless" />
 
     </LinearLayout>
 
