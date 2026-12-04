@@ -2,5 +2,6 @@
 <!-- 仅暴露日志目录，供「打开日志」用系统应用选择器打开 GMLocation.log -->
 <paths>
     <external-files-path name="logs" path="Logs/" />
+    <external-files-path name="downloads" path="Download/" />
     <files-path name="internal_logs" path="Logs/" />
 </paths>

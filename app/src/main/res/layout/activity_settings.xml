@@ -150,4 +150,28 @@
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <!-- 轻提示：页面中央，2 秒后自动消失 -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/settings_chip"
+        style="@style/Widget.GMLocation.Card.GlassDark"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone"
+        app:cardCornerRadius="@dimen/gm_radius_pill"
+        app:cardElevation="0dp">
+
+        <TextView
+            android:id="@+id/settings_chip_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/gm_space_4"
+            android:paddingTop="@dimen/gm_space_2"
+            android:paddingEnd="@dimen/gm_space_4"
+            android:paddingBottom="@dimen/gm_space_2"
+            android:textAppearance="@style/TextAppearance.GMLocation.OnGlass" />
+    </com.google.android.material.card.MaterialCardView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

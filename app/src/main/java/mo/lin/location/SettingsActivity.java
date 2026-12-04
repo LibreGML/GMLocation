@@ -7,6 +7,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.FileProvider;
@@ -16,6 +17,7 @@ import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.android.material.textfield.TextInputEditText;
 
 import mo.lin.location.settings.SettingsStore;
+import mo.lin.location.update.UpdateManager;
 import mo.lin.location.ui.SettingRowView;
 import mo.lin.location.utils.GoUtils;
 
@@ -26,7 +28,18 @@ import java.io.File;
  */
 public class SettingsActivity extends BaseActivity {
 
+    private static final long TIP_DURATION_MS = 2000;
+    private static final int STATE_INFO = 0;
+    private static final int STATE_PROGRESS = 1;
+    private static final int STATE_ERROR = 2;
+
     private SettingsStore mStore;
+    private UpdateManager mUpdateManager;
+    private androidx.appcompat.app.AlertDialog mUpdateDialog;
+    private View mSettingsChip;
+    private TextView mSettingsChipText;
+    private final android.os.Handler mUiHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable mHideChipRunnable = this::hideSettingsTip;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +48,9 @@ public class SettingsActivity extends BaseActivity {
 
         mStore = new SettingsStore(this);
         mStore.ensureDefaults();
+        mUpdateManager = new UpdateManager();
+        mSettingsChip = findViewById(R.id.settings_chip);
+        mSettingsChipText = findViewById(R.id.settings_chip_text);
 
 
         applyPageInset(R.id.settings_root);
@@ -163,6 +179,221 @@ public class SettingsActivity extends BaseActivity {
         rowVersion.setValue(versionName == null ? "未知" : versionName);
         rowVersion.setChevronVisible(false);
         rowVersion.setDividerVisible(false);
+        // 点版本号即检查更新；检查中忽略重复点击
+        rowVersion.setOnClickListener(v -> checkForUpdate(rowVersion));
+    }
+
+    /*============================== 检查更新 ==============================*/
+
+    /**
+     * 点击版本号：进入加载态并查询最新 Release。
+     */
+    private void checkForUpdate(SettingRowView rowVersion) {
+        if (mUpdateManager == null || mUpdateManager.isChecking()) {
+            return;
+        }
+        final String currentVersion = GoUtils.getVersionName(this);
+        rowVersion.setValue(getString(R.string.update_checking));
+        rowVersion.setOnClickListener(null);
+
+        mUpdateManager.check((info, error) -> runOnUiThread(() -> {
+            rowVersion.setOnClickListener(v -> checkForUpdate(rowVersion));
+            rowVersion.setValue(currentVersion == null ? "未知" : currentVersion);
+            if (info == null) {
+                showSettingsTip(getString(R.string.update_check_failed));
+                return;
+            }
+            if (UpdateManager.isNewer(info.tag, currentVersion)) {
+                showUpdateDialog(info, currentVersion);
+            } else {
+                showSettingsTip(getString(R.string.update_latest));
+            }
+        }));
+    }
+
+    /**
+     * 发现新版本：Material 圆角对话框，三态（说明 / 进度 / 错误）固定高度平滑切换。
+     */
+    private void showUpdateDialog(UpdateManager.ReleaseInfo info, String currentVersion) {
+        dismissUpdateDialog();
+
+        View content = getLayoutInflater().inflate(R.layout.dialog_update, null);
+        TextView version = content.findViewById(R.id.update_version);
+        TextView body = content.findViewById(R.id.update_body);
+        version.setText(getString(R.string.update_version_format, info.tag, currentVersion));
+        body.setText(info.body == null || info.body.trim().isEmpty()
+                ? getString(R.string.update_no_notes) : info.body.trim());
+
+        mUpdateDialog = new MaterialAlertDialogBuilder(this)
+                .setView(content)
+                .create();
+        mUpdateDialog.setCanceledOnTouchOutside(false);
+        mUpdateDialog.show();
+
+        bindUpdateDialog(mUpdateDialog, info);
+    }
+
+    private void bindUpdateDialog(androidx.appcompat.app.AlertDialog dialog, UpdateManager.ReleaseInfo info) {
+        if (dialog.getWindow() == null) {
+            return;
+        }
+        View decor = dialog.getWindow().getDecorView();
+        View states = decor.findViewById(R.id.update_states);
+        if (states == null) {
+            return;
+        }
+        View stateInfo = states.findViewById(R.id.state_info);
+        View stateProgress = states.findViewById(R.id.state_progress);
+        View stateError = states.findViewById(R.id.state_error);
+        com.google.android.material.progressindicator.LinearProgressIndicator progress =
+                states.findViewById(R.id.update_progress);
+        TextView progressText = states.findViewById(R.id.update_progress_text);
+        TextView errorText = states.findViewById(R.id.update_error);
+        com.google.android.material.button.MaterialButton action = decor.findViewById(R.id.update_action);
+        com.google.android.material.button.MaterialButton cancel = decor.findViewById(R.id.update_cancel);
+        if (action == null || cancel == null) {
+            return;
+        }
+
+        setState(stateInfo, stateProgress, stateError, STATE_INFO);
+
+        cancel.setOnClickListener(v -> {
+            mUpdateManager.cancelDownload();
+            dialog.dismiss();
+        });
+        action.setOnClickListener(v -> {
+            if (mUpdateManager.isDownloading()) {
+                return;
+            }
+            setState(stateInfo, stateProgress, stateError, STATE_PROGRESS);
+            action.setEnabled(false);
+            action.setText(R.string.update_downloading);
+            if (progress != null) {
+                progress.setProgressCompat(0, false);
+            }
+            if (progressText != null) {
+                progressText.setText(getString(R.string.update_downloading));
+            }
+            mUpdateManager.download(this, info, new UpdateManager.DownloadCallback() {
+                @Override
+                public void onProgress(long read, long total) {
+                    runOnUiThread(() -> {
+                        if (total > 0 && progress != null) {
+                            progress.setProgressCompat((int) (read * 100 / total), true);
+                        }
+                        if (progressText != null) {
+                            int percent = total > 0 ? (int) (read * 100 / total) : 0;
+                            progressText.setText(getString(R.string.update_downloading) + " " + percent + "%");
+                        }
+                    });
+                }
+
+                @Override
+                public void onDone(File file) {
+                    runOnUiThread(() -> {
+                        dismissUpdateDialog();
+                        installApk(file);
+                    });
+                }
+
+                @Override
+                public void onError(String message) {
+                    runOnUiThread(() -> {
+                        setState(stateInfo, stateProgress, stateError, STATE_ERROR);
+                        if (errorText != null) {
+                            errorText.setText(message == null ? getString(R.string.update_check_failed) : message);
+                        }
+                        action.setEnabled(true);
+                        action.setText(R.string.update_retry);
+                    });
+                }
+            });
+        });
+    }
+
+    /**
+     * 三态切换：透明度过渡，容器高度固定，不产生布局跳动。
+     */
+    private void setState(View info, View progress, View error, int state) {
+        fadeView(info, state == STATE_INFO);
+        fadeView(progress, state == STATE_PROGRESS);
+        fadeView(error, state == STATE_ERROR);
+    }
+
+    private void fadeView(View view, boolean show) {
+        if (view == null) {
+            return;
+        }
+        view.animate().cancel();
+        if (show) {
+            view.setVisibility(View.VISIBLE);
+            view.setAlpha(0f);
+            view.animate().alpha(1f).setDuration(180).start();
+        } else {
+            view.animate().alpha(0f).setDuration(120)
+                    .withEndAction(() -> view.setVisibility(View.GONE)).start();
+        }
+    }
+
+    /**
+     * 下载完成后拉起系统安装器，由用户完成最后一步。
+     */
+    private void installApk(File file) {
+        try {
+            Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".provider", file);
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setDataAndType(uri, "application/vnd.android.package-archive");
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+            finish();
+        } catch (Exception e) {
+            showSettingsTip(getString(R.string.update_install_failed));
+        }
+    }
+
+    /**
+     * 页面中央的轻提示，2 秒后淡出。
+     */
+    private void showSettingsTip(CharSequence text) {
+        if (mSettingsChip == null || mSettingsChipText == null) {
+            return;
+        }
+        mSettingsChipText.setText(text);
+        mSettingsChip.animate().cancel();
+        mSettingsChip.setVisibility(View.VISIBLE);
+        mSettingsChip.setAlpha(0f);
+        mSettingsChip.animate().alpha(1f).setDuration(160).start();
+        mSettingsChip.removeCallbacks(mHideChipRunnable);
+        mSettingsChip.postDelayed(mHideChipRunnable, TIP_DURATION_MS);
+    }
+
+    private void hideSettingsTip() {
+        if (mSettingsChip == null || mSettingsChip.getVisibility() != View.VISIBLE) {
+            return;
+        }
+        mSettingsChip.animate().cancel();
+        mSettingsChip.animate().alpha(0f).setDuration(180)
+                .withEndAction(() -> mSettingsChip.setVisibility(View.GONE)).start();
+    }
+
+    private void dismissUpdateDialog() {
+        if (mUpdateDialog != null) {
+            try {
+                mUpdateDialog.dismiss();
+            } catch (Exception ignored) {
+            }
+            mUpdateDialog = null;
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        dismissUpdateDialog();
+        mUiHandler.removeCallbacksAndMessages(null);
+        if (mUpdateManager != null) {
+            mUpdateManager.cancelDownload();
+        }
+        super.onDestroy();
     }
 
     /**
