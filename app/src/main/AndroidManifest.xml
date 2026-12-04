@@ -15,31 +15,16 @@
     <!-- 允许程序改变Wi-Fi连接状态 -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION" />
-
-    <uses-permission android:name="android.permission.REPLACE_EXISTING_PACKAGE"/>
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
-
+    <!-- Android 14+ 前台定位服务需要单独声明类型权限 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <!-- Android 13+ 前台服务通知需要通知权限 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- 允许程序打开网络套接字 -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- 允许挂载和反挂载文件系统可移动存储 -->
-    <uses-permission
-        android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"
-        tools:ignore="ProtectedPermissions" />
-    <!-- 允许程序读取底层系统日志文件 -->
-    <uses-permission
-        android:name="android.permission.READ_LOGS"
-        tools:ignore="ProtectedPermissions" />
     <!-- 允许访问振动设备 -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- 允许使用PowerManager的 WakeLocks保持进程在休眠时从屏幕消失 -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <!-- 允许程序读取或写入系统设置 -->
-    <uses-permission
-        android:name="android.permission.WRITE_SETTINGS"
-        tools:ignore="ProtectedPermissions" />
     <!-- 允许程序创建模拟位置提供用于测试 -->
     <uses-permission
         android:name="android.permission.ACCESS_MOCK_LOCATION"
@@ -51,15 +36,19 @@
         android:name=".GoApplication"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:launchMode="singleInstance"
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme">
+        android:theme="@style/Theme.GMLocation">
 
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false" />
+
+        <!-- 百度定位 SDK 在 :remote 进程会从 Manifest 读取 AK；只靠 GoApplication 里的 setApiKey 定位初始化会拿不到 -->
+        <meta-data
+            android:name="com.baidu.lbsapi.API_KEY"
+            android:value="${MAPS_API_KEY}" />
 
         <!-- 百度地图 间隔定位必须配置此service否则功能无效 -->
         <service
@@ -70,23 +59,27 @@
 
         <service
             android:exported="false"
-            android:name="com.zcshou.service.ServiceGo" />
+            android:name="mo.lin.location.service.ServiceGo"
+            android:foregroundServiceType="location" />
 
+        <!-- 「打开日志」需要把 Logs 目录下的日志以 content:// 交给其他应用打开 -->
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileProvider"
-            android:grantUriPermissions="true"
-            android:exported="false">
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/provider_paths" />
         </provider>
 
         <activity
-            android:name=".WelcomeActivity"
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
             android:exported="true"
-            android:theme="@style/AppTheme.NoActionBar"
-            >
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.GMLocation"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -94,20 +87,18 @@
         </activity>
 
         <activity
-            android:name=".MainActivity"
-            android:launchMode="singleInstance"
-            android:exported="false"
-            android:theme="@style/AppTheme.NoActionBar" />
-
-        <activity
             android:name=".SettingsActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:exported="false"
             android:label="@string/app_settings"
-            android:exported="false" />
+            android:theme="@style/Theme.GMLocation" />
 
         <activity
             android:name=".HistoryActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:exported="false"
             android:label="@string/app_history"
-            android:exported="false" />
+            android:theme="@style/Theme.GMLocation" />
 
     </application>
 

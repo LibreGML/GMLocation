@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.GMLocation.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/gm_space_2"
+    android:layout_marginTop="@dimen/gm_space_1"
+    android:layout_marginEnd="@dimen/gm_space_2"
+    android:layout_marginBottom="@dimen/gm_space_1"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@android:color/transparent"
+    app:cardCornerRadius="@dimen/gm_radius_md"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/gm_space_4"
+        android:paddingTop="@dimen/gm_space_3"
+        android:paddingEnd="@dimen/gm_space_3"
+        android:paddingBottom="@dimen/gm_space_3">
+
+        <ImageView
+            android:layout_width="@dimen/gm_icon_24"
+            android:layout_height="@dimen/gm_icon_24"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_history"
+            app:tint="@color/gm_on_glass_2" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/gm_space_3"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/search_key"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/gm_on_glass"
+                android:textAppearance="@style/TextAppearance.GMLocation.TitleMedium" />
+
+            <TextView
+                android:id="@+id/search_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/gm_on_glass_2"
+                android:textAppearance="@style/TextAppearance.GMLocation.BodySmall" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

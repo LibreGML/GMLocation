@@ -24,6 +24,10 @@
 -keep class com.baidu.vi.** {*;}
 -dontwarn com.baidu.**
 
+# 布局 XML 里用全限定名引用的自定义 View：混淆后会 inflate 失败
+-keep class mo.lin.location.joystick.ButtonView { *; }
+-keep class mo.lin.location.joystick.RockerView { *; }
+
 # OkHttp platform used only on JVM and when Conscrypt and other security providers are available.
 -dontwarn okhttp3.internal.platform.**
 -dontwarn org.conscrypt.**

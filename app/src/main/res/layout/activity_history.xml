@@ -1,44 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- GMLocation 历史记录页：整页一起滚动，标题与列表同层 -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/history_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_gravity="center_vertical"
-    android:gravity="center_vertical"
-    android:orientation="vertical">
+    android:background="@drawable/gm_bg">
 
-    <LinearLayout
-        android:id="@+id/search_linear"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:visibility="gone">
-
-        <SearchView
-            android:id="@+id/searchView"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="end|bottom"
-            android:layout_marginTop="5dp"
-            android:iconifiedByDefault="true"
-            android:queryHint="请输入搜索内容" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/record_no_textview"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/history_idle"
-        android:textSize="17sp"
-        android:padding="10dp"
-        android:textAlignment="center"
-        android:layout_gravity="center"/>
-
-    <ListView
-        android:id="@+id/record_list_view"
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:visibility="gone">
-    </ListView>
+        android:clipToPadding="false"
+        android:fillViewport="true">
 
-</LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/gm_space_4"
+            android:paddingEnd="@dimen/gm_space_4"
+            android:paddingBottom="@dimen/gm_space_8">
+
+            <!-- 返回 + 删除 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gm_space_1"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_back"
+                    style="@style/Widget.GMLocation.Button.Back"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:contentDescription="@string/gm_back"
+                    app:icon="@drawable/ic_left"
+                    app:iconTint="@color/gm_ink_2" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_delete_all"
+                    style="@style/Widget.GMLocation.Button.Icon"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:contentDescription="@string/gm_delete_all"
+                    app:icon="@drawable/ic_delete"
+                    app:iconTint="@color/gm_ink_2" />
+            </LinearLayout>
+
+            <!-- 大标题 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gm_space_4"
+                android:layout_marginBottom="@dimen/gm_space_4"
+                android:text="@string/app_history"
+                android:textAppearance="@style/TextAppearance.GMLocation.Headline" />
+
+            <!-- 搜索胶囊 -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.GMLocation.TextInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gm_space_3"
+                app:endIconMode="clear_text"
+                app:hintEnabled="false"
+                app:startIconDrawable="@drawable/ic_search"
+                app:startIconTint="@color/gm_ink_3">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/search_edit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/gm_history_search_hint"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textSize="15sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- 列表（跟着整页滚动，高度 wrap_content） -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/record_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
+
+            <!-- 空态 -->
+            <LinearLayout
+                android:id="@+id/empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="80dp"
+                android:paddingBottom="80dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_history"
+                    app:tint="@color/gm_ink_4" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gm_space_4"
+                    android:text="@string/gm_empty_history"
+                    android:textAppearance="@style/TextAppearance.GMLocation.TitleMedium" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gm_space_1"
+                    android:text="@string/gm_empty_history_tip"
+                    android:textAppearance="@style/TextAppearance.GMLocation.BodySmall" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

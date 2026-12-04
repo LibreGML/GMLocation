@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- GMLocation 全局主题：Material 3 + 雾蓝。所有 Activity 继承它。 -->
+    <style name="Theme.GMLocation" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- md3 颜色角色 -->
+        <item name="colorPrimary">@color/gm_primary</item>
+        <item name="colorOnPrimary">@color/gm_on_primary</item>
+        <item name="colorPrimaryContainer">@color/gm_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/gm_on_primary_container</item>
+        <item name="colorSecondary">@color/gm_secondary</item>
+        <item name="colorOnSecondary">@color/gm_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/gm_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/gm_on_secondary_container</item>
+        <item name="colorTertiary">@color/gm_tertiary</item>
+        <item name="colorOnTertiary">@color/gm_on_tertiary</item>
+
+        <item name="android:colorBackground">@color/gm_surface</item>
+        <item name="colorSurface">@color/gm_surface</item>
+        <item name="colorOnSurface">@color/gm_on_surface</item>
+        <item name="colorSurfaceVariant">@color/gm_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/gm_on_surface_variant</item>
+        <item name="colorOutline">@color/gm_outline</item>
+        <item name="colorOutlineVariant">@color/gm_outline_variant</item>
+        <item name="colorError">@color/gm_error</item>
+        <item name="colorOnError">@color/gm_on_error</item>
+
+        <!-- 边到边：状态栏 / 导航栏透明，内容自己处理 insets -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@drawable/gm_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+
+        <!-- 控件外观：圆角、按钮、卡片玻璃质感 -->
+        <item name="materialButtonStyle">@style/Widget.GMLocation.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.GMLocation.Button.Outlined</item>
+        <item name="materialCardViewStyle">@style/Widget.GMLocation.Card</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.GMLocation.AlertDialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.GMLocation.BottomSheet</item>
+        <item name="textInputStyle">@style/Widget.GMLocation.TextInputLayout</item>
+        <item name="snackbarStyle">@style/Widget.GMLocation.Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/Widget.GMLocation.Snackbar.TextView</item>
+    </style>
+
+    <!-- 弹窗主题覆盖 -->
+    <style name="ThemeOverlay.GMLocation.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/gm_solid</item>
+        <item name="colorOnSurface">@color/gm_ink</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.GMLocation.Dialog</item>
+    </style>
+
+    <style name="ThemeOverlay.GMLocation.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.GMLocation.BottomSheet</item>
+    </style>
+
+    <!-- 无 ActionBar 的简化主题（历史 / 设置页使用） -->
+    <style name="Theme.GMLocation.NoActionBar" parent="Theme.GMLocation" />
+</resources>

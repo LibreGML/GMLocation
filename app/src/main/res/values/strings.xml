@@ -1,32 +1,9 @@
 <resources>
-    <string name="app_name">影梭</string>
+    <string name="app_name">GMLocation</string>
     <string name="app_settings">设置</string>
     <string name="app_history">历史记录</string>
-    <string name="app_author">ZCShou</string>
-    <string name="app_email">zcsexp@gmail.com</string>
     <string name="app_statement">仅供学习使用，否则后果自负！</string>
-    <string name="app_service_tips">影梭服务正在运行中</string>
-    <string name="app_agreement">用户协议</string>
-    <string name="app_agreement_content">"1. 本软件专为学习 Android 开发使用，不会收集任何用户数据。"
-    "严禁利用本软件侵犯他人隐私权或者用于游戏牟利，如软件使用者不能遵守此规定， 请立即删除。"
-    "对于因用户使用本软件而造成自身或他人隐私泄露等任何不良后果，均由用户自行承担，软件作者不负任何责任。\n"
-    "2. 用户不得对本软件产品进行反向工程（reverse engineer）、反向编译（decompile）或反汇编（disassemble）， 违者属于侵权行为，并自行承担由此产生的不利后果。\n"
-    "3. 软件保证不含任何病毒，木马，等破坏用户数据的恶意代码，但是由于本软件产品可以通过网络等途径下载、传播，对于从非软件作者指定站点下载的本软件产品软件作者无法保证该软件是否感染计算机病毒、是否隐藏有伪装的特洛伊木马程序或者黑客软件，不承担由此引起的直接和间接损害责任。\n"
-    "4. 软件会不断更新，以便及时为用户提供新功能和修正软件中的BUG。 同时软件作者保证本软件在升级过程中也不含有任何旨在破坏用户计算机数据的恶意代码。\n"
-    "5. 由于用户计算机软硬件环境的差异性和复杂性，本软件所提供的各项功能并不能保证在任何情况下都能正常执行或达到用户所期望的结果。 用户使用本软件所产生的一切后果，软件作者不承担任何责任。\n"
-    "6. 如果用户自行安装本软件，即表明用户信任软件作者，自愿选择安装本软件，并接受本协议所有条款。 如果用户不接受本协议，请立即删除。\n"
-    </string>
-    <string name="app_privacy">隐私政策</string>
-    <string name="app_privacy_content">"1. 本软件专为学习 Android 开发使用，不会收集任何用户数据。\n"
-    "2. 用户不得对本软件产品进行反向工程（reverse engineer）、反向编译（decompile）或反汇编（disassemble）， 违者属于侵权行为，并自行承担由此产生的不利后果。\n"
-    "3. 软件保证不含任何病毒，木马，等破坏用户数据的恶意代码，但是由于本软件产品可以通过网络等途径下载、传播，对于从非软件作者指定站点下载的本软件产品软件作者无法保证该软件是否感染计算机病毒、是否隐藏有伪装的特洛伊木马程序或者黑客软件，不承担由此引起的直接和间接损害责任。\n"
-    "4. 软件会不断更新，以便及时为用户提供新功能和修正软件中的BUG。 同时软件作者保证本软件在升级过程中也不含有任何旨在破坏用户计算机数据的恶意代码。\n"
-    "5. 由于用户计算机软硬件环境的差异性和复杂性，本软件所提供的各项功能并不能保证在任何情况下都能正常执行或达到用户所期望的结果。 用户使用本软件所产生的一切后果，软件作者不承担任何责任。\n"
-    "6. 如果用户自行安装本软件，即表明用户信任软件作者，自愿选择安装本软件，并接受本协议所有条款。 如果用户不接受本协议，请立即删除。\n"
-    </string>
-    <string name="app_agreement_privacy">已阅读《用户协议》和《隐私政策》</string>
-    <string name="app_error_agreement">必须先接受\n《用户协议》和《隐私政策》</string>
-    <string name="app_error_read">请依次阅读并接受\n《用户协议》和《隐私政策》</string>
+    <string name="app_service_tips">GMLocation 正在模拟位置</string>
     <string name="app_error_gps">定位不可用，请检查 GPS 是否开启</string>
     <string name="app_error_network">网络不可用，请检查网络连接</string>
     <string name="app_error_permission">权限不足，请授予相关权限</string>
@@ -34,27 +11,59 @@
     <string name="app_error_input_null">输入不能为空，请重新输入内容</string>
     <string name="app_error_search">查找失败，请检查网络或定位</string>
     <string name="app_error_location">请先选择位置</string>
-    <string name="app_error_dev">开发者模式未开启，无法跳转！请自行搜索开启方法</string>
     <string name="app_error_param">非法参数</string>
-    <string name="app_error_protocol">请先阅读并接收用户协议</string>
-    <string name="app_error_username">用户名不合法</string>
-    <string name="app_error_code">注册码不能为空</string>
-    <string name="app_error_longitude">经度超出限制!\n取值：-180.0 ~ 180.0</string>
-    <string name="app_error_latitude">纬度超出限制!\n取值：-90.0 ~ 90.0</string>
+    <string name="app_error_longitude">经度超出限制!&#10;取值：-180.0 ~ 180.0</string>
+    <string name="app_error_latitude">纬度超出限制!&#10;取值：-90.0 ~ 90.0</string>
     <string name="app_search_null">没有匹配结果，请重新搜索</string>
     <string name="app_search_tips">请输入查找内容</string>
     <string name="app_location_ok">位置已传送</string>
     <string name="app_location_copy">位置已复制到剪切板</string>
     <string name="app_location_save">位置已保存</string>
 
-    <!-- 欢迎页 -->
-    <string name="welcome_btn_txt">进入应用</string>
-    <string name="app_btn_agree">同意并继续</string>
-    <string name="app_btn_disagree">不同意</string>
+    <string name="gm_search_hint">搜索地点或坐标</string>
+    <string name="gm_search_keyword">搜索关键字</string>
+    <string name="gm_status_idle">未启动 · 点击地图选择位置</string>
+    <string name="gm_status_running">正在模拟位置</string>
+    <string name="gm_status_picked">已选点 %1$.4f, %2$.4f</string>
+    <string name="gm_start_mock">开始模拟</string>
+    <string name="gm_stop_mock">停止模拟</string>
+    <string name="gm_move_here">传送到此位置</string>
+    <string name="gm_pick_first">请先点击地图或搜索位置</string>
+    <string name="gm_mock_started">模拟位置已启动</string>
+    <string name="gm_mock_stopped">模拟位置已终止</string>
+    <string name="gm_moved_to_new">已传送到新位置</string>
+    <string name="gm_wifi_warning">必须关闭 WIFI，否则定位会闪回真实位置</string>
+    <string name="gm_search_clear">清除</string>
+    <string name="gm_service_not_ready">模拟位置服务尚未就绪，请稍后重试</string>
+    <string name="gm_service_disconnected">模拟位置服务已断开，请重新启动</string>
+    <string name="gm_input_position">手动输入的坐标</string>
+    <string name="gm_input_position_title">输入经纬度</string>
+    <string name="gm_history_search_hint">搜索历史位置</string>
+    <string name="gm_delete_all">删除全部历史</string>
+    <string name="gm_delete_item_history">确定要删除该项历史记录吗？</string>
+    <string name="gm_permission_title">需要定位权限</string>
+    <string name="gm_permission_message">GMLocation 需要定位权限才能读取当前城市并模拟位置。请到设置中允许定位。</string>
+    <string name="gm_permission_settings">去设置</string>
+    <string name="gm_back">返回</string>
+    <string name="gm_warning">警告</string>
+    <string name="gm_delete_search_item">确定要删除该项搜索记录吗？</string>
+    <string name="gm_delete_all_history">确定要删除全部历史记录吗？</string>
+    <string name="gm_ok">确定</string>
+    <string name="gm_cancel">取消</string>
+    <string name="gm_poi_save">保存位置</string>
+    <string name="gm_poi_copy">复制坐标</string>
+    <string name="gm_poi_share">分享位置</string>
+    <string name="gm_empty_history">暂无历史记录</string>
+    <string name="gm_empty_history_tip">在地图上选择位置后会出现在这里</string>
+    <string name="gm_disclaimer">仅供学习使用，请勿用于侵犯他人隐私或游戏作弊</string>
+    <string name="gm_setting_movement">移动</string>
+    <string name="gm_setting_offset">位置偏移</string>
+    <string name="gm_setting_record">记录</string>
+    <string name="gm_setting_about">关于</string>
 
+    <!-- 欢迎页（已移除） -->
     <!-- 移动相关参数 -->
     <string name="setting_group_move">移动</string>
-    <string name="setting_joystick_type">摇杆类型</string>
     <string name="setting_walk">步行速度(米/秒)</string>
     <string name="setting_walk_default">1.2</string>
     <string name="setting_run">跑步速度(米/秒)</string>
@@ -63,23 +72,26 @@
     <string name="setting_bike_default">10.0</string>
     <string name="setting_altitude">海拔高度(米)</string>
     <string name="setting_altitude_default">55.0</string>
+    <string name="setting_hide_joystick">隐藏悬浮摇杆</string>
+    <string name="setting_hide_joystick_summary">模拟定位时不显示悬浮摇杆</string>
 
     <!-- 位置偏移相关参数 -->
     <string name="setting_group_location_offset">位置偏移</string>
     <string name="setting_random_offset">随机偏移</string>
     <string name="setting_random_offset_summary">仅在使用历史位置时生效</string>
     <string name="setting_random_offset_default">10.0</string>
-    <string name="setting_lat_max_offset">经度最大偏移距离(米)</string>
-    <string name="setting_lon_max_offset">纬度最大偏移距离(米)</string>
+    <string name="setting_lat_max_offset">纬度最大偏移距离(米)</string>
+    <string name="setting_lon_max_offset">经度最大偏移距离(米)</string>
     <!-- 记录相关参数 -->
     <string name="setting_group_log">记录</string>
     <string name="setting_log_off">关闭日志</string>
+    <string name="setting_open_log">打开日志</string>
+    <string name="setting_open_log_summary">用其他应用打开 GMLocation.log</string>
+    <string name="setting_log_not_found">没有找到日志文件</string>
     <string name="setting_history_expiration">历史记录有效期(天)</string>
     <!-- 关于相关参数 -->
     <string name="setting_group_about">关于</string>
     <string name="setting_version">版本号</string>
-    <string name="setting_author">开发者</string>
-
     <!-- 历史记录页面 -->
     <string name="history_expiration">7</string>
     <string name="history_location_default_name">地图位置</string>
@@ -102,17 +114,6 @@
     <string name="joystick_run">跑步</string>
     <string name="joystick_bike">自行车</string>
     <!-- 导航页 -->
-    <string name="nav_drawer_open">打开导航菜单</string>
-    <string name="nav_drawer_close">关闭导航菜单</string>
-    <string name="nav_menu_history">历史记录</string>
-    <string name="nav_menu_settings">设置</string>
-    <string name="nav_menu_dev">开发人员选项</string>
-    <string name="nav_menu_more">更多</string>
-    <string name="nav_menu_upgrade">检测更新</string>
-    <string name="nav_menu_feedback">问题反馈</string>
-    <string name="nav_menu_contact">联系作者</string>
-    <string name="nav_app_tips">仅供学习使用，否则后果自负!</string>
-
     <!-- 主界面 -->
     <string name="label_longitude">经度</string>
     <string name="label_latitude">纬度</string>
@@ -130,11 +131,4 @@
     <string name="map_pic_normal">普通图</string>
 
     <!-- 更新 -->
-    <string name="update_title">新版本可用</string>
-    <string name="update_downloading">升级文件下载中。。。</string>
-    <string name="update_last">恭喜，影梭已是最新版</string>
-    <string name="update_download">立即下载</string>
-    <string name="update_ignore">忽略一次</string>
-    <string name="update_time">更新时间：</string>
-    <string name="update_commit">提交信息：</string>
 </resources>

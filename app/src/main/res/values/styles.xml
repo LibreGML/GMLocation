@@ -1,42 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- 系统主题默认主题. -->
-    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimary</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="buttonStyle">@style/AppTheme.Button</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
+    <!-- ============ 形状 ============ -->
+    <style name="ShapeAppearance.GMLocation.Small" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+    <style name="ShapeAppearance.GMLocation.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="ShapeAppearance.GMLocation.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+    <style name="ShapeAppearance.GMLocation.ExtraLarge" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+    <style name="ShapeAppearance.GMLocation.Pill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+    <style name="ShapeAppearance.GMLocation.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+        <item name="cornerSizeTopLeft">50%</item>
+        <item name="cornerSizeTopRight">50%</item>
+        <item name="cornerSizeBottomLeft">50%</item>
+        <item name="cornerSizeBottomRight">50%</item>
+    </style>
+    <style name="ShapeAppearanceOverlay.GMLocation.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
     </style>
 
-    <!-- 无ActionBar -->
-    <style name="AppTheme.NoActionBar">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
+    <!-- ============ 文字层级（md3 TypeScale） ============ -->
+    <style name="TextAppearance.GMLocation.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@color/gm_ink</item>
+    </style>
+    <style name="TextAppearance.GMLocation.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/gm_ink</item>
+    </style>
+    <style name="TextAppearance.GMLocation.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">@color/gm_ink</item>
+    </style>
+    <style name="TextAppearance.GMLocation.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/gm_ink_2</item>
+    </style>
+    <style name="TextAppearance.GMLocation.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">@color/gm_ink_3</item>
+    </style>
+    <style name="TextAppearance.GMLocation.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">@color/gm_ink_2</item>
+    </style>
+    <style name="TextAppearance.GMLocation.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">@color/gm_ink_2</item>
     </style>
 
-    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
-
-    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
-
-    <!-- 参考 https://blog.csdn.net/qq_37299249/article/details/78536772 -->
-    <style name="RippleWhite"  parent="Theme.AppCompat.Light.DarkActionBar">
-        <!-- 点击后波纹的颜色 -->
-        <item name="android:colorControlHighlight">#C8C9CA</item>
-        <!-- 效果半径-->
-        <item name="android:radius">14dp</item>
+    <!-- ============ 卡片（玻璃质感） ============ -->
+    <style name="Widget.GMLocation.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/gm_solid</item>
+        <item name="strokeColor">@color/gm_line</item>
+        <item name="strokeWidth">0.5dp</item>
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.GMLocation.Large</item>
     </style>
 
-    <!-- dialog动画 -->
-    <style name="DialogAnimFadeInFadeOut" parent="android:Animation">
-        <item name="android:windowEnterAnimation">@anim/anim_fade_in</item>
-        <item name="android:windowExitAnimation">@anim/anim_fade_out</item>
+    <style name="Widget.GMLocation.Card.Glass" parent="Widget.GMLocation.Card">
+        <item name="cardBackgroundColor">@color/gm_glass</item>
     </style>
 
-    <!-- https://stackoverflow.com/questions/26346727/android-material-design-button-styles-->
-    <!-- Button -->
-    <style name="AppTheme.Button" parent="Widget.AppCompat.Button.Colored">
-        <item name="colorButtonNormal">@color/colorAccent</item>
+    <!-- 深色玻璃：提示条与搜索面板共用的「玻璃黑」 -->
+    <style name="Widget.GMLocation.Card.GlassDark" parent="Widget.GMLocation.Card.Glass">
+        <item name="cardBackgroundColor">@color/gm_glass_dark</item>
+        <item name="strokeColor">@color/gm_glass_dark_stroke</item>
     </style>
 
+    <!-- 深色玻璃上的文字层级 -->
+    <style name="TextAppearance.GMLocation.OnGlass" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/gm_on_glass</item>
+    </style>
+
+    <style name="Widget.GMLocation.Card.Dock" parent="Widget.GMLocation.Card">
+        <item name="cardBackgroundColor">@color/gm_glass</item>
+        <item name="cardCornerRadius">28dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.GMLocation.ExtraLarge</item>
+    </style>
+
+    <!-- ============ 按钮 ============ -->
+    <style name="Widget.GMLocation.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="cornerRadius">26dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.LabelLarge</item>
+        <item name="android:stateListAnimator">@animator/gm_press_scale</item>
+    </style>
+
+    <style name="Widget.GMLocation.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="cornerRadius">26dp</item>
+    </style>
+
+    <style name="Widget.GMLocation.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="cornerRadius">26dp</item>
+    </style>
+
+    <!-- 小图标按钮：36dp 圆形，圆形玻璃底 -->
+    <!-- 圆形图标按钮：四边 inset 必须清零，否则会被内容撑成竖椭圆 -->
+    <style name="Widget.GMLocation.Button.Icon" parent="Widget.Material3.Button.IconButton">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">22dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.GMLocation.Circle</item>
+        <item name="backgroundTint">@color/gm_tint</item>
+        <item name="android:stateListAnimator">@animator/gm_press_scale</item>
+    </style>
+
+    <!-- 实心圆形按钮（FAB 之外的强调操作） -->
+    <style name="Widget.GMLocation.Button.Circle" parent="Widget.Material3.Button">
+        <item name="android:minWidth">52dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">24dp</item>
+        <item name="cornerRadius">26dp</item>
+        <item name="android:stateListAnimator">@animator/gm_press_scale</item>
+    </style>
+
+    <!-- ============ 文本输入 ============ -->
+    <style name="Widget.GMLocation.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/gm_glass</item>
+        <item name="boxCornerRadiusTopStart">26dp</item>
+        <item name="boxCornerRadiusTopEnd">26dp</item>
+        <item name="boxCornerRadiusBottomStart">26dp</item>
+        <item name="boxCornerRadiusBottomEnd">26dp</item>
+        <item name="boxStrokeColor">@color/gm_primary</item>
+        <item name="boxStrokeWidth">0.5dp</item>
+        <item name="hintTextColor">@color/gm_ink_3</item>
+    </style>
+
+    <!-- ============ BottomSheet ============ -->
+    <style name="Widget.GMLocation.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/gm_solid</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.GMLocation.Dialog</item>
+    </style>
+
+    <!-- ============ Snackbar ============ -->
+    <style name="Widget.GMLocation.Snackbar" parent="Widget.Material3.Snackbar">
+        <item name="backgroundTint">@color/gm_inverse_surface</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.GMLocation.Dialog</item>
+        <item name="android:backgroundTint">@color/gm_inverse_surface</item>
+    </style>
+    <style name="Widget.GMLocation.Snackbar.TextView" parent="Widget.Material3.Snackbar.TextView">
+        <item name="android:textColor">@color/gm_on_inverse_surface</item>
+    </style>
+
+    <!-- ============ 通用无背景点击（保留波纹） ============ -->
+    <style name="Widget.GMLocation.Borderless" parent="Widget.Material3.Button.IconButton">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+
+    <!-- 圆形返回按钮（截图样式） -->
+    <style name="Widget.GMLocation.Button.Back" parent="Widget.GMLocation.Button.Icon">
+        <item name="backgroundTint">@color/gm_tint</item>
+        <item name="iconSize">22dp</item>
+    </style>
+
+    <!-- 大标题（截图样式：加粗左对齐） -->
+    <style name="TextAppearance.GMLocation.Headline" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textColor">@color/gm_ink</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
 </resources>

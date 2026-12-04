@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GMLocation 雾蓝色板（深色）。对应浅色值在夜间模式的映射。 -->
+<resources>
+    <color name="gm_bg_top">#1D222C</color>
+    <color name="gm_bg_bottom">#1B1C23</color>
+
+    <color name="gm_ink">#E6E9F0</color>
+    <color name="gm_ink_2">#B6BBC5</color>
+    <color name="gm_ink_3">#9A9EA9</color>
+    <color name="gm_ink_4">#656971</color>
+
+    <color name="gm_line">#17FFFFFF</color>
+    <color name="gm_glass">#D12B303C</color>
+    <color name="gm_card">#0DFFFFFF</color>
+    <color name="gm_solid">#232730</color>
+    <color name="gm_bubble">#293144</color>
+    <color name="gm_tint">#14FFFFFF</color>
+    <color name="gm_glass_dark">#E62B303C</color>
+    <color name="gm_glass_dark_stroke">#1FFFFFFF</color>
+    <color name="gm_on_glass">#F5F7FB</color>
+    <color name="gm_on_glass_2">#B8C0CC</color>
+
+    <color name="gm_primary">#97B1F0</color>
+    <color name="gm_on_primary">#121C34</color>
+    <color name="gm_primary_container">#293144</color>
+    <color name="gm_on_primary_container">#DCE4F8</color>
+
+    <color name="gm_secondary">#A9B6CE</color>
+    <color name="gm_on_secondary">#141824</color>
+    <color name="gm_secondary_container">#2C3342</color>
+    <color name="gm_on_secondary_container">#DFE4EF</color>
+    <color name="gm_tertiary">#8FD3CB</color>
+    <color name="gm_on_tertiary">#0E2724</color>
+
+    <color name="gm_surface">#1B1C23</color>
+    <color name="gm_on_surface">#E6E9F0</color>
+    <color name="gm_surface_variant">#2A2F3B</color>
+    <color name="gm_on_surface_variant">#B6BBC5</color>
+    <color name="gm_outline">#5A6070</color>
+    <color name="gm_outline_variant">#2F333A</color>
+    <color name="gm_scrim">#99000000</color>
+    <color name="gm_inverse_surface">#EDF0F6</color>
+    <color name="gm_on_inverse_surface">#232730</color>
+
+    <color name="gm_error">#E69089</color>
+    <color name="gm_on_error">#121C34</color>
+    <color name="gm_success">#8BCCA6</color>
+    <color name="gm_warning">#E6BD7C</color>
+    <color name="gm_info">#97B1F0</color>
+
+    <color name="gm_shadow">#66000000</color>
+    <color name="gm_shadow_strong">#8C000000</color>
+</resources>
