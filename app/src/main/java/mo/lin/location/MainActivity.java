@@ -124,6 +124,9 @@ public class MainActivity extends BaseActivity implements SensorEventListener {
     private MapView mMapView;
     private static BaiduMap mBaiduMap = null;
     private static LatLng mMarkLatLngMap = null; // 当前标记的地图点（未选点时为 null）
+    // 还没拿到有效定位前的默认视野：徐州市中心，避免落在 (0,0) 几内亚湾
+    private static final double DEFAULT_LAT = 36.547743718042415;
+    private static final double DEFAULT_LNG = 117.07018449827267;
     private static String mMarkName = null;
     private GeoCoder mGeoCoder;
     private SensorManager mSensorManager;
@@ -451,6 +454,10 @@ public class MainActivity extends BaseActivity implements SensorEventListener {
         mBaiduMap = mMapView.getMap();
         mBaiduMap.setMapType(BaiduMap.MAP_TYPE_NORMAL);
         mBaiduMap.setMyLocationEnabled(true);
+        // 先给一个有效视野，等定位回调拿到真实坐标再移动过去
+        MapStatus.Builder defaultBuilder = new MapStatus.Builder();
+        defaultBuilder.target(new LatLng(DEFAULT_LAT, DEFAULT_LNG)).zoom(15.0f);
+        mBaiduMap.setMapStatus(MapStatusUpdateFactory.newMapStatus(defaultBuilder.build()));
         mBaiduMap.setOnMapTouchListener(event -> {
 
         });
@@ -574,33 +581,46 @@ public class MainActivity extends BaseActivity implements SensorEventListener {
                         return;
                     }
 
+                    int err = bdLocation.getLocType();
+                    if (err == BDLocation.TypeCriteriaException || err == BDLocation.TypeNetWorkException) {
+                        mLocClient.requestLocation();
+                        return;
+                    }
+
+                    // 只有真正拿到有效坐标才更新视野；无效时常见 (0,0)，就是几内亚湾中央
+                    double lat = bdLocation.getLatitude();
+                    double lng = bdLocation.getLongitude();
+                    boolean valid = (err == BDLocation.TypeGpsLocation
+                            || err == BDLocation.TypeNetWorkLocation
+                            || err == BDLocation.TypeOffLineLocation)
+                            && Math.abs(lat) > 0.01 && Math.abs(lng) > 0.01;
+                    if (!valid) {
+                        XLog.i("Ignore invalid location: " + err + " " + lat + "," + lng);
+                        return;
+                    }
+
                     mCurrentCity = bdLocation.getCity();
-                    mCurrentLat = bdLocation.getLatitude();
-                    mCurrentLon = bdLocation.getLongitude();
+                    mCurrentLat = lat;
+                    mCurrentLon = lng;
                     MyLocationData locData = new MyLocationData.Builder()
                             .accuracy(bdLocation.getRadius())
                             .direction(mCurrentDirection)
-                            .latitude(bdLocation.getLatitude())
-                            .longitude(bdLocation.getLongitude()).build();
+                            .latitude(lat)
+                            .longitude(lng).build();
                     mBaiduMap.setMyLocationData(locData);
                     MyLocationConfiguration configuration = new MyLocationConfiguration(
                             MyLocationConfiguration.LocationMode.NORMAL, true, null);
                     mBaiduMap.setMyLocationConfiguration(configuration);
 
-                    int err = bdLocation.getLocType();
-                    if (err == BDLocation.TypeCriteriaException || err == BDLocation.TypeNetWorkException) {
-                        mLocClient.requestLocation();
-                    } else {
-                        if (isFirstLoc) {
-                            isFirstLoc = false;
-                            // 首次定位只把地图中心移到真实位置，不当作「已选点」，否则开始模拟会被误判成传送
-                            LatLng center = new LatLng(bdLocation.getLatitude(), bdLocation.getLongitude());
-                            MapStatus.Builder builder = new MapStatus.Builder();
-                            builder.target(center).zoom(18.0f);
-                            mBaiduMap.animateMapStatus(MapStatusUpdateFactory.newMapStatus(builder.build()));
+                    if (isFirstLoc) {
+                        isFirstLoc = false;
+                        // 首次定位只把地图中心移到真实位置，不当作「已选点」，否则开始模拟会被误判成传送
+                        LatLng center = new LatLng(lat, lng);
+                        MapStatus.Builder builder = new MapStatus.Builder();
+                        builder.target(center).zoom(18.0f);
+                        mBaiduMap.animateMapStatus(MapStatusUpdateFactory.newMapStatus(builder.build()));
 
-                            XLog.i("First Baidu LatLng: " + center);
-                        }
+                        XLog.i("First Baidu LatLng: " + center);
                     }
                 }
 
@@ -794,6 +814,16 @@ public class MainActivity extends BaseActivity implements SensorEventListener {
         }
         mBaiduMap.clear();
         mMarkLatLngMap = null;
+
+        boolean valid = Math.abs(mCurrentLat) > 0.01 && Math.abs(mCurrentLon) > 0.01;
+        if (!valid) {
+            // 还没有有效定位：只回到默认城市，不画 (0,0) 的定位点
+            MapStatus.Builder fallback = new MapStatus.Builder();
+            fallback.target(new LatLng(DEFAULT_LAT, DEFAULT_LNG)).zoom(15.0f);
+            mBaiduMap.animateMapStatus(MapStatusUpdateFactory.newMapStatus(fallback.build()));
+            refreshDock();
+            return;
+        }
 
         MyLocationData locData = new MyLocationData.Builder()
                 .latitude(mCurrentLat)
