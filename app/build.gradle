@@ -6,8 +6,8 @@ plugins {
 
 // 版本号在脚本层统一定义：新的 Variant API 不再暴露 versionName
 def appName = 'Go'
-def appVersionCode = 2000
-def appVersionName = '2.0.0'
+def appVersionCode = 2001
+def appVersionName = '2.0.1'
 
 android {
     compileSdk = 37
